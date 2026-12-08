@@ -50,7 +50,9 @@ def pick_winner(pool):
     return head[1]
 def save_entry(text, path):
     """Write the text, read it back, and check gate plus pinned digest."""
-    makedirs(path.rsplit("/", 1)[0], exist_ok=True)
+    parent = path.rsplit("/", 1)[0] if "/" in path else ""
+    if parent:
+        makedirs(parent, exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(text)
     with open(path, "rb") as handle:
